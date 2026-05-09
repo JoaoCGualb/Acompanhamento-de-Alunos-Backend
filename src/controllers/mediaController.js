@@ -11,9 +11,9 @@ const listar = async (req, res)=>{
 
 const criar = async (req, res)=>{
     try {
-        const {aluno_id, materia_id, bimestre, ano_letivo, nota} = req.body;
-        const media = await mediaModel.criar(aluno_id, materia_id, bimestre, ano_letivo, nota);
-        res.json(media); 
+        const {aluno_id, materia_id, bimestre, ano_letivo, media} = req.body;
+        const media_lancada = await mediaModel.criar(aluno_id, materia_id, bimestre, ano_letivo, media);
+        res.json(media_lancada); 
     } catch (error) {
           res.status(500).json({erro: error.message});
     }
@@ -22,9 +22,9 @@ const criar = async (req, res)=>{
 const atualizar = async (req, res)=>{
     try{
         const {id} = req.params;
-        const {aluno_id, materia_id, bimestre, ano_letivo, nota} = req.body;
-        const media = await mediaModel.atualizar(id, aluno_id, materia_id, bimestre, ano_letivo, nota);
-        res.json(media); 
+        const {aluno_id, materia_id, bimestre, ano_letivo, media} = req.body;
+        const media_lancada = await mediaModel.atualizar(id, aluno_id, materia_id, bimestre, ano_letivo, media);
+        res.json(media_lancada); 
     }catch (error){
         res.status(500).json({erro: error.message});
     }

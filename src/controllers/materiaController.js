@@ -11,8 +11,8 @@ const listar = async (req, res)=>{
 
 const criar = async (req, res)=>{
     try {
-        const {nome, id_turma} = req.body;
-        const materia = await materiaModel.criar(nome, id_turma);
+        const {nome, turma_id} = req.body;
+        const materia = await materiaModel.criar(nome, turma_id);
         res.json(materia);
     } catch (error) {
           res.status(500).json({erro: error.message});
@@ -22,8 +22,8 @@ const criar = async (req, res)=>{
 const atualizar = async (req, res)=>{
     try{
         const {id} = req.params;
-        const {nome, id_turma} = req.body;
-        const materia = await materiaModel.atualizar(id, nome, id_turma);
+        const {nome, turma_id} = req.body;
+        const materia = await materiaModel.atualizar(id, nome, turma_id);
         res.json(materia);
     }catch (error){
         res.status(500).json({erro: error.message});

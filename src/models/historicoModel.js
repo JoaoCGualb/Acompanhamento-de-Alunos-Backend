@@ -12,7 +12,7 @@ const criar = async (aluno_id, turma_id, ano_letivo,ativo)=>{
     return resultado.rows[0];
 };
 
-const atualizar = async (aluno_id, turma_id, ano_letivo,ativo) =>{
+const atualizar = async (id,aluno_id, turma_id, ano_letivo,ativo) =>{
     const resultado = await pool.query(`UPDATE historico_turma SET aluno_id = $1, turma_id = $2, ano_letivo = $3, ativo = $4 WHERE id = $5 RETURNING *`,[aluno_id, turma_id, ano_letivo, ativo, id]);
     return resultado.rows[0];
 }

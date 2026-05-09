@@ -1,4 +1,4 @@
-import pool from "../database";
+import pool from "../database.js";
 
 const listar = async () =>{
     const resultados = await pool.query("SELECT * FROM turma");
@@ -7,13 +7,13 @@ const listar = async () =>{
 
 const criar = async (turma,id_escola)=>{
     const resultado = await pool.query(
-        `INSERT INTO turma (nome,id_escola) VALUES ($1,$2) RETURNING *`, [turma,id_escola]
+        `INSERT INTO turma (nome,escola_id) VALUES ($1,$2) RETURNING *`, [turma,id_escola]
     );
     return resultado.rows[0];
 };
 
 const atualizar = async (id, turma) =>{
-    const resultado = await pool.query(`UPDATE turma SET turma = $1 WHERE id = $2 RETURNING *`,[turma,id]);
+    const resultado = await pool.query(`UPDATE turma SET nome = $1 WHERE id = $2 RETURNING *`,[turma,id]);
     return resultado.rows[0];
 }
 

@@ -2,14 +2,14 @@ import "dotenv/config"
 import express from "express";
 import cors from "cors";
 import pool from "./src/database.js";
-import escolaRoutes from "./src/routes/escolaRoutes.js";
-import turmaRoutes from "./src/routes/turmaRoutes.js";
-import alunoRoutes from "./src/routes/alunoRoutes.js";
-import historicoRoutes from "./src/routes/historicoRoutes.js";
-import materiaRoutes from "./src/routes/materiaRoutes.js";
-import tipoAvaliacaoRoutes from "./src/routes/tipoAvaliacaoRoutes.js";
-import notaRoutes from "./src/routes/notaRoutes.js";
-import mediaBimestralRoutes from "./src/routes/mediaBimestralRoutes.js";
+import escolaRoutes from "./src/routes/escolaRoute.js";
+import turmaRoutes from "./src/routes/turmaRoute.js";
+import alunoRoutes from "./src/routes/alunoRoute.js";
+import historicoRoutes from "./src/routes/historicoRoute.js";
+import materiaRoutes from "./src/routes/materiaRoute.js";
+import tipoAvaliacaoRoutes from "./src/routes/avaliacaoRoute.js";
+import notaRoutes from "./src/routes/notaRoute.js";
+import mediaBimestralRoutes from "./src/routes/mediaRoute.js";
 
 
 

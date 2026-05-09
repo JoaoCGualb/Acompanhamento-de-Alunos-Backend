@@ -5,15 +5,15 @@ const listar = async () =>{
     return resultados.rows;
 };
 
-const criar = async (nome, id_turma)=>{
+const criar = async (nome, turma_id)=>{
     const resultado = await pool.query(
-        `INSERT INTO materia (nome, id_turma) VALUES ($1, $2) RETURNING *`, [nome, id_turma]
+        `INSERT INTO materia (nome, turma_id) VALUES ($1, $2) RETURNING *`, [nome, turma_id]
     );
     return resultado.rows[0];
 };
 
-const atualizar = async (id, nome, id_turma) =>{
-    const resultado = await pool.query(`UPDATE materia SET nome = $1, id_turma = $2 WHERE id = $3 RETURNING *`,[nome, id_turma, id]);
+const atualizar = async (id, nome, turma_id) =>{
+    const resultado = await pool.query(`UPDATE materia SET nome = $1, turma_id  = $2 WHERE id = $3 RETURNING *`,[nome, turma_id, id]);
     return resultado.rows[0];
 }
 
